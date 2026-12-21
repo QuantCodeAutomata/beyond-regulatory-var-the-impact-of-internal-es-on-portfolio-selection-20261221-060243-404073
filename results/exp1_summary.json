@@ -1,0 +1,15 @@
+{
+  "ve_interior_gamma_min": 0.3035,
+  "ve_interior_gamma_max": 0.3285,
+  "ve_interior_pi": 0.19095935298585506,
+  "es_full_interval_gammas": [
+    0.328931
+  ],
+  "es_gamma_star_analytic": 0.32893094423119185,
+  "ve_interior_gamma_analytic": [
+    0.303015248781112,
+    0.32893094423119185
+  ],
+  "eps_max_abs_diff_analytic_vs_grid": 0.0004824700837867124,
+  "eps_es_equals_ve": true
+}
