@@ -1,0 +1,15 @@
+{
+  "proxy_ticker_sources": {
+    "X:BTCUSD": "massive",
+    "BIL": "massive",
+    "SPY": "massive",
+    "RWO": "massive",
+    "BWX": "massive"
+  },
+  "proxy_warnings": {
+    "X:BTCUSD": [
+      "Loaded as a single symbol: identity tracking, local split/dividend adjustment and the Yahoo backstop apply only to Massive stocks."
+    ]
+  },
+  "n_scenarios": 1000000
+}

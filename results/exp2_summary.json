@@ -1,0 +1,28 @@
+{
+  "n_scenarios": 1000000,
+  "mu_hat": [
+    -0.04914572961905178,
+    0.060231528923801694
+  ],
+  "pi_var_nu10": [
+    -0.16883672480314849,
+    1.5224982266193177
+  ],
+  "pi_ve_nu10_q5_c2m20": [
+    -0.2854219063309186,
+    1.4273709085630153
+  ],
+  "prob_loss_in_(-1.2,0)_var": 0.563088,
+  "prob_loss_in_(-1.2,0)_ve": 0.558081,
+  "prob_below_-1.2_var": 0.011574,
+  "prob_below_-1.2_ve": 0.010843,
+  "min_x_var": -2.2882052396563095,
+  "min_x_ve": -3.572361584555943,
+  "D_intermediate_min_q_at_c2=-20%": 0.05,
+  "D_intermediate_min_value_at_c2=-20%": -0.01983315635070908,
+  "EEL_intermediate_min_q_at_c2=-20%": 0.05,
+  "EEL_intermediate_min_value_at_c2=-20%": -0.015373791100203649,
+  "D_intermediate_min_below_c2_-20%": -0.036449860581938165,
+  "max_abs_D_extreme": 0.0019295919951815184,
+  "max_abs_EEL_extreme": 0.0016219312111805649
+}
