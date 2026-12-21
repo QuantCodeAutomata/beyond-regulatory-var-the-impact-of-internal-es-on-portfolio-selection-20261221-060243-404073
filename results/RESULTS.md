@@ -44,17 +44,17 @@ Files: `exp2_allocations.csv`, `exp2_fig5_allocations.png`, `exp2_fig5_distribut
 | Metric | Paper | This run | Verdict |
 |---|---|---|---|
 | VaR-optimal allocation at nu = 10% (asset 1, asset 2) | approx. (-0.25, 1.40) | (-0.169, 1.522) | partially reproduced |
-| VaR-optimal money-market position at nu = 10% | approx. -0.10 | -0.354 | not reproduced (the paper's approximate figures do not sum to a consistent position either) |
+| VaR-optimal money-market position at nu = 10% | approx. -0.10 | -0.354 | not reproduced |
 | Asset-2 position reaches the bound 2 for nu = 15% | yes | 2.000 for both risk measures | reproduced |
-| Allocation difference VaR vs. VE grows in nu until the bound binds | yes (largest differences before the bound binds) | differences in asset 1 / asset 2 of 0.06 / 0.05 at nu = 5%, 0.12 / 0.10 at nu = 10%, 0.09 / 0.08 at nu = 12.5%, and 0 at nu = 15% where the bound binds | reproduced |
+| Allocation difference VaR vs. VE grows in nu until the bound binds | yes | differences in asset 1 / asset 2 of 0.06 / 0.05 at nu = 5%, 0.12 / 0.10 at nu = 10%, then 0.09 / 0.08 at nu = 12.5% and 0 at nu = 15% where both portfolios sit at the bound | partially reproduced (growth up to nu = 10%, then decline) |
 | P(loss in (-1.2, 0)) smaller under VE (nu = 10%, q = 5%, c2 = -0.2) | yes | 0.5581 vs 0.5631 | reproduced |
 | More extreme-loss outliers under VE | yes | minimum 3.57 loss vs 2.29 loss | reproduced |
 | Tail-probability difference (Fig. 6): negative above -1.2, positive below | yes for q > 1.5% and c2 > -0.4 | q = 3%, 5%, 8%: positive at u = -1.4, -1.3 (up to +0.14%), negative for u >= -1.2 (down to -2.7% for q = 5%) | reproduced |
 | Reversal for q < 1.5% | opposite signs | D(-1.2, -0.4) = +0.38% at q = 1% vs. negative for q >= 2% | reproduced |
-| c2 has no effect for q below about 2% | yes | D identical for all c2 <= -0.1 at q = 1%, 2%, 3% (c2-independent) | reproduced |
-| Minimum of D(-1.2, -0.4) at c2 = -20% | about -1.5% at q about 6% | -1.98% at q = 5% (-1.76% at 6%) | partially reproduced |
+| c2 has no effect for q below about 2% | yes | D(-1.2, -0.4) does not depend on c2 for q = 1%; for c2 <= -10% it is also c2-independent up to q = 3% | partially reproduced |
+| Minimum of D(-1.2, -0.4) at c2 = -20% | about -1.5% at q about 6% | -1.98% at q = 5% (-1.76% at 6%) | partially reproduced (32% larger in magnitude) |
 | Minimum of Delta EEL(-0.4) at c2 = -20% | about -1.5% at q about 6% | -1.54% at q = 5% (-1.37% at 6%) | partially reproduced (value matches, location 5% vs. 6%) |
-| Reduction for c2 < -20% | below -3% | D down to -3.64%, Delta EEL down to -2.75% | reproduced for D, partially for Delta EEL |
+| Reduction for c2 < -20% | below -3% | D down to -3.64% (c2 = -40%, q = 10%), Delta EEL down to -2.75% | reproduced for D, partially reproduced for Delta EEL |
 | Extreme-loss statistics negligible | order +-0.1-0.2% | max. abs. D 0.19%, max. abs. Delta EEL 0.16% | reproduced |
 
 ## Case study: changes in capital reserves and reported VaR from using the adjusted VaR-ES
@@ -97,15 +97,15 @@ Files: `exp4_table2.csv`, `exp4_fig10_allocations.csv`, `exp4_fig10_allocations.
 | Delta_I - Delta_R at (-5%, 7.5%), H1 | 10.3% | 12.9% | partially reproduced |
 | Delta_I(-7%, 5%), H1 | 147.4% | 144.1% | reproduced |
 | Delta_R(-7%, 5%), H1 | 11.4% | 9.77% | partially reproduced (14%) |
-| Delta_R(-5%, 7.5%), H2 (VE differs from VaR although Delta_I = 0) | 2.6% | 0.0006% (VE and VaR portfolios coincide) | not reproduced |
-| H1 allocation: VE has larger real-estate short and slightly larger money-market weight | yes | real estate -0.098 vs -0.057, money market 0.065 vs 0.041 | reproduced |
+| Delta_R(-5%, 7.5%), H2 (VE differs from VaR although Delta_I = 0) | 2.6% | 0.00% (VE and VaR portfolios coincide) | not reproduced |
+| H1 allocation: VE has larger real-estate short and slightly larger money-market weight | yes | real estate -0.098 vs -0.057, money market 0.065 vs 0.041 (nu = 10%) | reproduced |
 | H2 allocation: VE reallocates the money-market weight to government bonds | entirely | money market 0.319 -> 0.048, government bonds 0.450 -> 0.688, equities 0.200 in both | partially reproduced |
 | Fig. 9 boxplots show larger fluctuations in H1 | yes | `exp4_fig9_boxplots.png`, from proxy series | reproduced qualitatively |
 
 The H2 case with Delta_I = 0 and Delta_R > 0 does not occur here: the VaR-optimal H2 portfolio is flat in a wide range of weights (three
-optimizer runs with different starts give VaR of 6.772-6.777% with money-market weights of 0.31-0.32 and government-bond weights of 0.45-0.46),
-and at q = 7.5% the VE-optimal portfolio equals it. Tab. 3 lists the covariance entries of the money market and government bonds rounded to four
-decimals (several entries read 0.0000), which fixes these weights only loosely; the cause of the Delta_R gap was not identified.
+optimizer runs with different starts and seeds give VaR of 6.772%, 6.775% and 6.777%, i.e. differences of about 5e-5),
+and at q = 7.5% the VE-optimal portfolio equals it. More optimizer starts therefore do not change the result. Tab. 3 lists the covariance entries
+of the money market and government bonds rounded to four decimals (several entries read 0.0000); the cause of the Delta_R gap was not identified.
 
 ## Adjusted VaR-ES arbitrage regions for a lognormal one-asset market
 
@@ -113,12 +113,12 @@ Files: `exp5_fig2_regions.png`, `exp5_boundary.csv`, `exp5_sample_points.csv`, `
 
 | Metric | Paper | This run | Verdict |
 |---|---|---|---|
-| Boundary points (sigma_1, m) = (0.05, 0.15), (0.10, 0.28), (0.15, 0.41), (0.22, 0.60) | on the boundary between the regions | boundary m(sigma_1) = 0.1486, 0.2774, 0.4062, 0.5865 | reproduced |
+| Points (sigma_1, m) = (0.05, 0.15), (0.10, 0.28), (0.15, 0.41), (0.22, 0.60) | on the boundary between the regions | boundary m(sigma_1) = 0.1486, 0.2774, 0.4062, 0.5865, i.e. the points lie within 0.014 of the boundary and just above it (class strong arbitrage, A = -0.0214 ... -0.0339 < -r) | reproduced |
 | (sigma_1, m) = (0.25 ... 0.40, 0.60) | no adjusted VaR-ES arbitrage | A = 0.043 ... 0.350 > -r, class "no arbitrage" | reproduced |
 | Three-region partition (no arbitrage / arbitrage / strong arbitrage) | strong region at large m relative to sigma_1 | strong arbitrage 27.4% of the grid, no arbitrage 72.6%, the equality case has measure zero (0.0%) | reproduced |
 
-The paper's sample points lie on the boundary curve A(m, sigma_1) = -r; points with m above the curve (listed with their exact values in
-`exp5_sample_points.csv`) fall into the strong-arbitrage region. The point (0, 0) is degenerate (mu_1 <= r) and is flagged separately; 1.1% of
+Following Cor. 3.6, strong adjusted VaR-ES arbitrage occurs when A(m, sigma_1) < -r, i.e. for m above the boundary curve; the no-arbitrage region
+lies below it (listed with exact values in `exp5_sample_points.csv`). The point (0, 0) is degenerate (mu_1 <= r) and is flagged separately; 1.1% of
 the grid has mu_1 <= r.
 
 ## Deviations from the paper
@@ -128,8 +128,8 @@ the grid has mu_1 <= r.
   from proxy daily log-returns loaded through the QuantX Dataloader: Bitcoin `X:BTCUSD`, money market `BIL`, equities `SPY`, real estate `RWO`,
   government bonds `BWX`, 1 Dec 2019 to 31 Dec 2020 (125 trading days in H1, 127 in H2). All five series report `massive` as data source; `X:BTCUSD`
   carries the warning that identity tracking and dividend adjustment do not apply to a single crypto symbol. The proxy annualized moments
-  are compared with Tab. 3 in `exp4_proxy_vs_table3_moments.csv`; they agree for Bitcoin, the S&P 500 and (H2) most variances, but differ for
-  the money market, real estate and government bonds, which is expected for different instruments.
+  are compared with Tab. 3 in `exp4_proxy_vs_table3_moments.csv`; the Bitcoin and S&P 500 variances are within about 20% of Tab. 3, while the money-market, real-estate and government-bond moments differ
+  more (for example H1 government-bond variance 0.0223 vs. 0.0017), as expected for different instruments.
 - **Market parameters (Sec. 5).** The paper does not specify the maturity or the initial prices of the Black-Scholes market; T = 1 year and
   S_i(0) = 1 are used.
 - **Annualization (Sec. 6).** The paper does not state how nu = 10% relates to the horizon. nu = 10% is applied to the one-period (annual) expected
@@ -151,6 +151,6 @@ the grid has mu_1 <= r.
 
 ## Not reproduced
 
-- Fig. 11 (Appendix C, tail-probability differences for varied market parameters lambda, sigma, correlation and nu) is not computed.
+- Fig. 11 (Appendix C, supplementary sensitivity of the tail-probability differences to lambda, sigma, correlation and nu) is not computed; the paper does not list the parameter values of its panels.
 - Fig. 9 and the Tab. 3 calibration from the paper's own series (ESTR, FTSE WGBI, FTSE EPRA/NAREIT) are not reproduced because those licensed
   indices are not available; proxies are used for the boxplots (see Deviations).
