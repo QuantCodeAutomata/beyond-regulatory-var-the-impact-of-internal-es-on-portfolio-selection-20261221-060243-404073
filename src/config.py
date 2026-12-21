@@ -42,7 +42,7 @@ BS_BOUND_HI = 2.0  # upper bound of each pi_i [Sec. 5.1]
 BS_VAR_LEVEL = 0.005  # Solvency II VaR level p [Sec. 5.1]
 BS_C1 = 0.0  # c1 of VE^{0,c2}_{0.5%,q} [Sec. 5.1]
 BS_NU = 0.10  # required expected excess return nu for the main statistics [Sec. 5.1]
-BS_NUS_ALLOCATION = (0.0, 0.05, 0.10, 0.13, 0.15, 0.17)  # nu grid for the allocation curves [Fig. 5]
+BS_NUS_ALLOCATION = (0.0, 0.05, 0.10, 0.125, 0.15)  # nu grid for the allocation curves [Fig. 5]
 BS_MAIN_Q = 0.05  # ES level used in Fig. 5/6 and Tab. 1 [Sec. 5.1]
 BS_MAIN_C2 = -0.20  # adjustment c2 used in Fig. 5/6 and Tab. 1 [Sec. 5.1]
 BS_FIG6_QS = (0.0, 0.03, 0.05, 0.08, 0.10)  # ES levels of Fig. 6 (left); q = 0 means plain VaR_{0.5%} [Fig. 6]
@@ -79,6 +79,7 @@ E4_SCENARIOS_PAPER = 1_000_000  # Monte Carlo scenarios [Sec. 6]
 E4_SCENARIOS_RUN = 1_000_000  # scenarios actually run
 E4_SEARCH_SCENARIOS = 200_000  # scenario subsample used for the multi-start search; not specified in the paper
 E4_N_STARTS = 12  # random feasible starting points per problem; not specified in the paper
+E4_OPT_SEED = 1  # seed of the multi-start search; not specified in the paper
 E4_GRADIENT_WINDOW = 400  # half-width (in order statistics) of the kernel window for the VaR gradient; not specified
 E4_ANNUALIZATION_DAYS = 252  # trading days per year for the proxy calibration [Tab. 3 note, annualized]
 E4_H1 = ("2020-01-01", "2020-06-30")  # first half of 2020 [Sec. 6]
@@ -98,4 +99,23 @@ E5_BOUNDARY_TOL = 1e-10  # tolerance for the equality case A = -r; not specified
 E5_FIG2_AXIS_POINTS = (  # (sigma_1, m) tick values listed along the paper's Fig. 2 boundary [Fig. 2]
     (0.00, 0.00), (0.05, 0.15), (0.10, 0.28), (0.15, 0.41), (0.20, 0.54),
     (0.22, 0.60), (0.25, 0.60), (0.30, 0.60), (0.35, 0.60), (0.40, 0.60),
+)
+BS_COARSE_STEP = 0.002  # spacing (in pi-space) of the coarse search along the constraint line; not specified in the paper
+
+# Calibrated annualized moments of the log-returns, order of E4_ASSETS [Tab. 3]
+E4_TABLE3_MEAN_H1 = (0.4697, -0.0049, -0.0797, -0.3936, 0.1206)  # annualized mean log-returns, first half of 2020 [Tab. 3]
+E4_TABLE3_COV_UPPER_H1 = (  # upper triangle (row-wise) of the annualized covariance matrix, first half of 2020 [Tab. 3]
+    0.8898, -0.0009, 0.2149, 0.1191, 0.0011,
+    0.0002, -0.0016, 0.0005, -0.0001,
+    0.2216, 0.1094, 0.0024,
+    0.1457, -0.0008,
+    0.0017,
+)
+E4_TABLE3_MEAN_H2 = (2.3358, -0.0069, 0.3769, 0.0609, 0.0284)  # annualized mean log-returns, second half of 2020 [Tab. 3]
+E4_TABLE3_COV_UPPER_H2 = (  # upper triangle (row-wise) of the annualized covariance matrix, second half of 2020 [Tab. 3]
+    0.3402, 0.0000, 0.0247, -0.0072, -0.0010,
+    0.0000, 0.0000, 0.0000, 0.0000,
+    0.0283, 0.0112, 0.0000,
+    0.0307, 0.0010,
+    0.0026,
 )
